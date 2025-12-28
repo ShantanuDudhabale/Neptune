@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neptune - Login</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/login.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            min-height: 100vh;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        /* Header matching Neptune style */
+        .header {
+            background-color: #000;
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: opacity 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.7;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .nav-icon {
+            color: white;
+            font-size: 1rem;
+            transition: opacity 0.2s ease;
+        }
+
+        .nav-icon:hover {
+            opacity: 0.7;
+        }
+
+        /* Main Container */
+        .main-container {
+            padding-top: 80px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        /* Form Container - Clean white card like Neptune products */
+        .form-container {
+            background: white;
+            border-radius: 12px;
+            padding: 4rem 3.5rem;
+            width: 100%;
+            max-width: 550px;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e5e7eb;
+            transform: translateY(30px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .form-container.animate-in {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Header */
+        .form-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .form-title {
+            color: #1a1a1a;
+            font-size: 2.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
+        }
+
+        .form-subtitle {
+            color: #6b7280;
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .form-group.animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .input-container {
+            position: relative;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1.125rem 1.125rem 1.125rem 3.25rem;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 8px;
+            background: #fff;
+            color: #1a1a1a;
+            font-size: 1.05rem;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .form-input::placeholder {
+            color: #9ca3af;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #1a1a1a;
+            box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.05);
+        }
+
+        .form-input:hover:not(:focus) {
+            border-color: #d1d5db;
+        }
+
+        /* Input Icons */
+        .input-icon {
+            position: absolute;
+            left: 0.875rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6b7280;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+            pointer-events: none;
+        }
+
+        .form-input:focus + .input-icon {
+            color: #1a1a1a;
+        }
+
+        /* Floating Labels */
+        .floating-label {
+            position: absolute;
+            left: 2.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 0.95rem;
+            pointer-events: none;
+            transition: all 0.2s ease;
+            background: white;
+            padding: 0 0.25rem;
+        }
+
+        .form-input:focus ~ .floating-label,
+        .form-input:not(:placeholder-shown) ~ .floating-label {
+            top: 0;
+            left: 0.75rem;
+            font-size: 0.8rem;
+            color: #1a1a1a;
+            font-weight: 500;
+        }
+
+        /* Submit Button - Matching Neptune's clean style */
+        .submit-btn {
+            width: 100%;
+            padding: 0.875rem;
+            background-color: #1a1a1a;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            margin-top: 0.5rem;
+        }
+
+        .submit-btn:hover {
+            background-color: #333;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+            transition-duration: 0.1s;
+        }
+
+        /* Loading State */
+        .submit-btn.loading {
+            pointer-events: none;
+            background-color: #6b7280;
+            position: relative;
+        }
+
+        .submit-btn.loading::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            border: 2px solid transparent;
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        @keyframes spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Error States */
+        .form-input.error {
+            border-color: #ef4444;
+            background-color: #fef2f2;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            opacity: 0;
+            transform: translateY(-5px);
+            transition: all 0.2s ease;
+        }
+
+        .error-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Success Animation */
+        .success-checkmark {
+            display: none;
+            width: 50px;
+            height: 50px;
+            margin: 1rem auto;
+            position: relative;
+        }
+
+        .success-checkmark.show {
+            display: block;
+            animation: checkmark-appear 0.5s ease-in-out;
+        }
+
+        .success-checkmark::before {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.5rem;
+            color: #22c55e;
+            font-weight: bold;
+        }
+
+        @keyframes checkmark-appear {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Auth Links */
+        .auth-links {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .auth-link {
+            color: #6b7280;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s ease;
+        }
+
+        .auth-link:hover {
+            color: #1a1a1a;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 640px) {
+            .header {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .form-container {
+                padding: 2rem 1.5rem;
+                margin: 1rem;
+                border-radius: 6px;
+            }
+
+            .form-title {
+                font-size: 1.5rem;
+            }
+
+            .form-input {
+                padding: 0.75rem 0.75rem 0.75rem 2.5rem;
+            }
+
+            .input-icon {
+                left: 0.75rem;
+            }
+
+            .floating-label {
+                left: 2.5rem;
+            }
+        }
+
+        /* Clean focus styles */
+        *:focus {
+            outline: none;
+        }
+
+        /* Breadcrumb style section */
+        .breadcrumb {
+            background: white;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+
+        .breadcrumb a {
+            color: #6b7280;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: #1a1a1a;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header matching Neptune -->
+    <header class="header">
+        <a href="#" class="logo">Neptune</a>
+        <nav class="nav-links">
+            <a href="./index.ejs">Home</a>
+            <a href="#">Shop</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </nav>
+        <div class="nav-icons">
+            <i class="fas fa-shopping-cart nav-icon"></i>
+            <i class="fas fa-user nav-icon"></i>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <div class="form-container" id="formContainer">
+            <div class="form-header">
+                <h1 class="form-title">Create Account</h1>
+                <p class="form-subtitle">Join Neptune and start shopping</p>
+            </div>
+
+            <form id="registrationForm" action="/login" method="POST">
+                <div class="form-group">
+                    <div class="input-container">
+                        <input 
+                            type="text" 
+                            id="fullName" 
+                            name="fullName"
+                            class="form-input" 
+                            placeholder=" "
+                            required
+                            aria-describedby="fullName-error"
+                            autocomplete="name"
+                        >
+                        <i class="fas fa-user input-icon" aria-hidden="true"></i>
+                        <label for="fullName" class="floating-label">Full Name</label>
+                    </div>
+                    <div class="error-message" id="fullName-error" role="alert" aria-live="polite">must consist 6 letter.</div>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-container">
+                        <input 
+                            type="text" 
+                            id="username" 
+                            name="username"
+                            class="form-input" 
+                            placeholder=" "
+                            required
+                            aria-describedby="username-error"
+                            autocomplete="username"
+                        >
+                        <i class="fas fa-at input-icon" aria-hidden="true"></i>
+                        <label for="username" class="floating-label">Username</label>
+                    </div>
+                    <div class="error-message" id="username-error" role="alert" aria-live="polite"></div>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-container">
+                        <input 
+                            type="tel" 
+                            id="mobile" 
+                            name="mobile"
+                            class="form-input" 
+                            placeholder=" "
+                            required
+                            aria-describedby="mobile-error"
+                            autocomplete="tel"
+                        >
+                        <i class="fas fa-mobile-alt input-icon" aria-hidden="true"></i>
+                        <label for="mobile" class="floating-label">Mobile Number</label>
+                    </div>
+                    <div class="error-message" id="mobile-error" role="alert" aria-live="polite"></div>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-container">
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email"
+                            class="form-input" 
+                            placeholder=" "
+                            required
+                            aria-describedby="email-error"
+                            autocomplete="email"
+                        >
+                        <i class="fas fa-envelope input-icon" aria-hidden="true"></i>
+                        <label for="email" class="floating-label">Email Address</label>
+                    </div>
+                    <div class="error-message" id="email-error" role="alert" aria-live="polite"></div>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-container">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password"
+                            class="form-input" 
+                            placeholder=" "
+                            required
+                            aria-describedby="password-error"
+                            autocomplete="new-password"
+                        >
+                        <i class="fas fa-lock input-icon" aria-hidden="true"></i>
+                        <label for="password" class="floating-label">Password</label>
+                    </div>
+                    <div class="error-message" id="password-error" role="alert" aria-live="polite"></div>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-container">
+                        <input 
+                            type="password" 
+                            id="confirmPassword" 
+                            name="confirmPassword"
+                            class="form-input" 
+                            placeholder=" "
+                            required
+                            aria-describedby="confirmPassword-error"
+                            autocomplete="new-password"
+                        >
+                        <i class="fas fa-lock input-icon" aria-hidden="true"></i>
+                        <label for="confirmPassword" class="floating-label">Confirm Password</label>
+                    </div>
+                    <div class="error-message" id="confirmPassword-error" role="alert" aria-live="polite"></div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span id="btnText">Create Account</span>
+                </button>
+
+                <div class="success-checkmark" id="successCheckmark"></div>
+
+                <div class="auth-links">
+                    <a href="#" class="auth-link">Already have an account? Sign in</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        // Animation and Form Handling JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            const formContainer = document.getElementById('formContainer');
+            const form = document.getElementById('registrationForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            const successCheckmark = document.getElementById('successCheckmark');
+
+            // Animate form container on load
+            setTimeout(() => {
+                formContainer.classList.add('animate-in');
+            }, 100);
+
+            // Stagger animate form inputs
+            const formGroups = document.querySelectorAll('.form-group');
+            formGroups.forEach((group, index) => {
+                setTimeout(() => {
+                    group.classList.add('animate-in');
+                }, 200 + (index * 80));
+            });
+
+            // Form validation functions
+            function validateField(field, validationRules) {
+                const value = field.value.trim();
+                const errorElement = document.getElementById(`${field.name}-error`);
+                
+                // Clear previous errors
+                field.classList.remove('error');
+                errorElement.classList.remove('show');
+                errorElement.textContent = '';
+
+                // Run validation rules
+                for (let rule of validationRules) {
+                    if (!rule.test(value)) {
+                        field.classList.add('error');
+                        errorElement.textContent = rule.message;
+                        errorElement.classList.add('show');
+                        return false;
+                    }
+                }
+                return true;
+            }
+
+            // Validation rules
+            const validationRules = {
+                fullName: [
+                    { test: (v) => v.length > 0, message: 'Full name is required' },
+                    { test: (v) => v.length >= 2, message: 'Name must be at least 2 characters' },
+                    { test: (v) => /^[a-zA-Z\s]+$/.test(v), message: 'Name can only contain letters and spaces' }
+                ],
+                username: [
+                    { test: (v) => v.length > 0, message: 'Username is required' },
+                    { test: (v) => v.length >= 3, message: 'Username must be at least 3 characters' },
+                    { test: (v) => /^[a-zA-Z0-9_]+$/.test(v), message: 'Username can only contain letters, numbers, and underscores' }
+                ],
+                mobile: [
+                    { test: (v) => v.length > 0, message: 'Mobile number is required' },
+                    { test: (v) => /^[\+]?[0-9\s\-\(\)]{10,}$/.test(v), message: 'Please enter a valid mobile number' }
+                ],
+                email: [
+                    { test: (v) => v.length > 0, message: 'Email is required' },
+                    { test: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), message: 'Please enter a valid email address' }
+                ],
+                password: [
+                    { test: (v) => v.length > 0, message: 'Password is required' },
+                    { test: (v) => v.length >= 8, message: 'Password must be at least 8 characters' },
+                    { test: (v) => /(?=.*[a-z])/.test(v), message: 'Password must contain at least one lowercase letter' },
+                    { test: (v) => /(?=.*[A-Z])/.test(v), message: 'Password must contain at least one uppercase letter' },
+                    { test: (v) => /(?=.*\d)/.test(v), message: 'Password must contain at least one number' }
+                ],
+                confirmPassword: [
+                    { test: (v) => v.length > 0, message: 'Please confirm your password' },
+                    { test: (v) => v === document.getElementById('password').value, message: 'Passwords do not match' }
+                ]
+            };
+
+            // Add real-time validation
+            Object.keys(validationRules).forEach(fieldName => {
+                const field = document.getElementById(fieldName);
+                
+                field.addEventListener('blur', () => {
+                    validateField(field, validationRules[fieldName]);
+                });
+
+                field.addEventListener('input', () => {
+                    // Clear errors on input
+                    if (field.classList.contains('error')) {
+                        field.classList.remove('error');
+                        document.getElementById(`${fieldName}-error`).classList.remove('show');
+                    }
+                });
+
+                // Special case for confirm password to validate when password changes
+                if (fieldName === 'confirmPassword') {
+                    document.getElementById('password').addEventListener('input', () => {
+                        if (field.value) {
+                            validateField(field, validationRules[fieldName]);
+                        }
+                    });
+                }
+            });
+
+            // Form submission
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                // Validate all fields
+                let isValid = true;
+                Object.keys(validationRules).forEach(fieldName => {
+                    const field = document.getElementById(fieldName);
+                    if (!validateField(field, validationRules[fieldName])) {
+                        isValid = false;
+                    }
+                });
+
+                if (!isValid) {
+                    return;
+                }
+
+                // Show loading state
+                submitBtn.classList.add('loading');
+                btnText.textContent = '';
+
+                // Simulate API call
+                try {
+                    await new Promise(resolve => setTimeout(resolve, 1500));
+                    
+                    // Success animation
+                    submitBtn.classList.remove('loading');
+                    submitBtn.style.backgroundColor = '#22c55e';
+                    btnText.textContent = 'Account Created!';
+                    successCheckmark.classList.add('show');
+
+                    // Reset form after success
+                    setTimeout(() => {
+                        form.reset();
+                        submitBtn.style.backgroundColor = '';
+                        btnText.textContent = 'Create Account';
+                        successCheckmark.classList.remove('show');
+                    }, 3000);
+
+                } catch (error) {
+                    // Error state
+                    submitBtn.classList.remove('loading');
+                    submitBtn.style.backgroundColor = '#ef4444';
+                    btnText.textContent = 'Try Again';
+                    
+                    setTimeout(() => {
+                        submitBtn.style.backgroundColor = '';
+                        btnText.textContent = 'Create Account';
+                    }, 2000);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
